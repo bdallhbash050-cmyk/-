@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>أذكار ومسبحة إلكترونية</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Tahoma;
+    background:linear-gradient(to bottom,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+}
+
+.card{
+    background:#111827;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+.title{
+    font-size:32px;
+    color:#4ade80;
+    margin-bottom:25px;
+}
+
+.zekr-box{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    min-height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:2;
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+.count{
+    font-size:75px;
+    color:#facc15;
+    margin-bottom:20px;
+}
+
+.progress{
+    font-size:20px;
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:#22c55e;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#16a34a;
+    transform:scale(1.03);
+}
+
+.finished{
+    font-size:28px;
+    line-height:2;
+    color:#4ade80;
+}
+
+.name{
+    margin-top:20px;
+    font-size:30px;
+    color:#facc15;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="title">
+            🌙 أذكار ومسبحة إلكترونية
+        </div>
+
+        <div class="zekr-box" id="zekr">
+            سبحان الله
+        </div>
+
+        <div class="count" id="count">
+            0
+        </div>
+
+        <div class="progress" id="progress">
+            الذكر 1 من 5
+        </div>
+
+        <button onclick="tasbeeh()">
+            📿 تسبيح
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const azkar = [
+    "سبحان الله",
+    "الحمد لله",
+    "لا إله إلا الله",
+    "الله أكبر",
+    "لا حول ولا قوة إلا بالله"
+];
+
+let currentZekr = 0;
+let count = 0;
+
+function tasbeeh(){
+
+    count++;
+
+    document.getElementById("count").innerText = count;
+
+    if(count == 33){
+
+        currentZekr++;
+        count = 0;
+
+        if(currentZekr < azkar.length){
+
+            document.getElementById("zekr").innerText = azkar[currentZekr];
+
+            document.getElementById("count").innerText = count;
+
+            document.getElementById("progress").innerText =
+            `الذكر ${currentZekr + 1} من ${azkar.length}`;
+
+        } else {
+
+            document.querySelector(".card").innerHTML = `
+                <div class="finished">
+                    ✅ تم الانتهاء من جميع الأذكار ❤️
+                    <br><br>
+                    جزاكم الله خيرًا
+                    <div class="name">
+                        ✨ 𝓐𝓫𝓭𝓪𝓵𝓵𝓪𝓱 𝓚𝓱𝓸𝓭𝓪𝓻𝔂 ✨
+                    </div>
+                </div>
+            `;
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
